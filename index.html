@@ -1,0 +1,220 @@
+<title>Studio Eik — under utvikling</title>
+
+<style>
+  :root {
+    /* sapwood (light) */
+    --bg: #ece4d3;
+    --bg-band: #e1d6bd;
+    --knot: #d8c9a8;
+    --ink: #2a2016;
+    --ink-soft: #6b5c46;
+    --accent: #a3591f;
+    --accent-ink: #fbf3e4;
+    --rule: rgba(42, 32, 22, 0.16);
+
+    --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-body: ui-sans-serif, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* heartwood (dark) */
+      --bg: #241a11;
+      --bg-band: #2f2216;
+      --knot: #3a2b1a;
+      --ink: #ede1cb;
+      --ink-soft: #b8a689;
+      --accent: #d38b46;
+      --accent-ink: #241a11;
+      --rule: rgba(237, 225, 203, 0.16);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #241a11;
+    --bg-band: #2f2216;
+    --knot: #3a2b1a;
+    --ink: #ede1cb;
+    --ink-soft: #b8a689;
+    --accent: #d38b46;
+    --accent-ink: #241a11;
+    --rule: rgba(237, 225, 203, 0.16);
+    color-scheme: dark;
+  }
+
+  :root[data-theme="light"] {
+    --bg: #ece4d3;
+    --bg-band: #e1d6bd;
+    --knot: #d8c9a8;
+    --ink: #2a2016;
+    --ink-soft: #6b5c46;
+    --accent: #a3591f;
+    --accent-ink: #fbf3e4;
+    --rule: rgba(42, 32, 22, 0.16);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6vh 6vw;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 60% 45% at 22% 30%, var(--knot) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 82% 78%, var(--knot) 0%, transparent 65%),
+      repeating-linear-gradient(
+        91deg,
+        var(--bg-band) 0px,
+        var(--bg-band) 1px,
+        transparent 1px,
+        transparent 7px,
+        var(--bg-band) 8px,
+        transparent 9px,
+        transparent 23px
+      );
+    background-blend-mode: normal;
+    overflow-x: hidden;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 40rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(2.25rem, 5vw, 3.5rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .page > * {
+      animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .mark { animation-delay: 0s; }
+    .headline { animation-delay: 0.08s; }
+    .sub { animation-delay: 0.16s; }
+    .tag { animation-delay: 0.26s; }
+    .foot { animation-delay: 0.34s; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 0.85em;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .mark::before,
+  .mark::after {
+    content: "";
+    display: block;
+    width: clamp(1.5rem, 5vw, 2.75rem);
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .headline {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.1rem, 6vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .sub {
+    margin: -1.25rem 0 0;
+    max-width: 30ch;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .tag {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1.4rem 2.2rem 1.15rem;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    transform: rotate(-1.4deg);
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+  }
+  .tag::before {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    left: 0.55rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+  .tag-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .tag a {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    padding-bottom: 0.1rem;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .tag a:hover {
+    border-color: var(--accent);
+  }
+  .tag a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  .foot {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    opacity: 0.75;
+  }
+</style>
+
+<div class="page">
+  <div class="mark">Studio Eik</div>
+
+  <h1 class="headline">Ny nettside<br>under utvikling</h1>
+
+  <p class="sub">Vi bygger noe nytt fra grunnen av. Siden er snart klar.</p>
+
+  <div class="tag">
+    <span class="tag-label">Spørsmål? Skriv til oss</span>
+    <a href="mailto:hei@studioeik.no">hei@studioeik.no</a>
+  </div>
+
+  <p class="foot">© 2026 Studio Eik</p>
+</div>
+
